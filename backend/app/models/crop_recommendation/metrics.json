@@ -1,0 +1,88 @@
+{
+  "module": "crop_recommendation",
+  "model": "Random Forest",
+  "rows": 2200,
+  "classes": 22,
+  "unit": "accuracy",
+  "protocol": {
+    "name": "5-fold stratified cross-validation",
+    "detail": "Every row is used for testing exactly once; the score is the mean across five folds.",
+    "why": "With only 2,200 rows a single split is noisy \u2014 the spread across folds matters as much as the mean."
+  },
+  "metrics": {
+    "accuracy": 0.995,
+    "accuracy_std": 0.0027
+  },
+  "noise_robustness": [
+    {
+      "noise": 0.05,
+      "accuracy": 0.9909
+    },
+    {
+      "noise": 0.1,
+      "accuracy": 0.9614
+    },
+    {
+      "noise": 0.2,
+      "accuracy": 0.8909
+    }
+  ],
+  "confusions": [
+    {
+      "actual": "blackgram",
+      "predicted": "maize",
+      "count": 1
+    },
+    {
+      "actual": "lentil",
+      "predicted": "mothbeans",
+      "count": 1
+    },
+    {
+      "actual": "rice",
+      "predicted": "jute",
+      "count": 1
+    }
+  ],
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "feature_importance": [
+    {
+      "feature": "rainfall",
+      "importance": 0.2255
+    },
+    {
+      "feature": "humidity",
+      "importance": 0.217
+    },
+    {
+      "feature": "K",
+      "importance": 0.1776
+    },
+    {
+      "feature": "P",
+      "importance": 0.1503
+    },
+    {
+      "feature": "N",
+      "importance": 0.1032
+    },
+    {
+      "feature": "temperature",
+      "importance": 0.0737
+    },
+    {
+      "feature": "ph",
+      "importance": 0.0527
+    }
+  ],
+  "caveat": "This dataset's 22 crops occupy well-separated regions of the feature space, so high accuracy is expected rather than remarkable. The noise test is the more informative result.",
+  "trained_at": "2026-09-06T06:55:25+00:00"
+}

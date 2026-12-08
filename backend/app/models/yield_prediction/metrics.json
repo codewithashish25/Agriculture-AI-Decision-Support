@@ -1,0 +1,74 @@
+{
+  "module": "yield_prediction",
+  "model": "Random Forest",
+  "rows": 323729,
+  "unit": "tonnes per hectare",
+  "protocol": {
+    "name": "Temporal holdout",
+    "detail": "Trained on 1997-2011, tested on 2012-2015 \u2014 years the model had never seen.",
+    "why": "The same district grows the same crop every year, so a random split lets the model recall rather than generalise."
+  },
+  "metrics": {
+    "r2": 0.8463,
+    "rmse": 4.25,
+    "mae": 1.35
+  },
+  "secondary": {
+    "name": "Unseen districts",
+    "detail": "20% of districts held out entirely, to test transfer to a new location.",
+    "metrics": {
+      "r2": 0.8386,
+      "rmse": 4.23,
+      "mae": 1.51
+    }
+  },
+  "comparison": {
+    "random_split_r2": 0.9551,
+    "note": "Same data under a random split \u2014 the protocol the first version used."
+  },
+  "features": [
+    "State_enc",
+    "District_enc",
+    "Season_enc",
+    "Crop_enc",
+    "Crop_Year",
+    "Area",
+    "Crop_level",
+    "District_crop_level"
+  ],
+  "feature_importance": [
+    {
+      "feature": "District_crop_level",
+      "importance": 0.9379
+    },
+    {
+      "feature": "Crop_Year",
+      "importance": 0.0195
+    },
+    {
+      "feature": "Area",
+      "importance": 0.0152
+    },
+    {
+      "feature": "State_enc",
+      "importance": 0.012
+    },
+    {
+      "feature": "District_enc",
+      "importance": 0.0066
+    },
+    {
+      "feature": "Crop_level",
+      "importance": 0.0034
+    },
+    {
+      "feature": "Season_enc",
+      "importance": 0.0028
+    },
+    {
+      "feature": "Crop_enc",
+      "importance": 0.0025
+    }
+  ],
+  "trained_at": "2026-09-08T05:28:19+00:00"
+}

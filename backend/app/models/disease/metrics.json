@@ -1,0 +1,50 @@
+{
+  "module": "disease_detection",
+  "model": "MobileNetV2 (transfer learning)",
+  "rows": 2920,
+  "classes": 38,
+  "unit": "accuracy",
+  "protocol": {
+    "name": "Cross-dataset \u2014 PlantDoc field images",
+    "detail": "The PlantVillage-trained model run unchanged over 2,920 PlantDoc photographs taken in real fields, across 27 matched classes. None of it was seen in training.",
+    "why": "Accuracy on a PlantVillage split measures studio conditions. Testing on an independent field dataset measures the conditions the app is actually used in."
+  },
+  "metrics": {
+    "accuracy": 0.1579,
+    "top3_accuracy": 0.3606,
+    "macro_f1": 0.1269
+  },
+  "weakest_classes": [
+    {
+      "class": "Tomato_mold_leaf",
+      "f1": 0.011
+    },
+    {
+      "class": "Apple_rust_leaf",
+      "f1": 0.009
+    },
+    {
+      "class": "Tomato_leaf",
+      "f1": 0.0
+    },
+    {
+      "class": "Tomato_leaf_bacterial_spot",
+      "f1": 0.0
+    },
+    {
+      "class": "Tomato_leaf_mosaic_virus",
+      "f1": 0.0
+    }
+  ],
+  "caveat": "The gap between studio and field accuracy is a property of the training data, not a defect in the network. PlantVillage contains only single leaves on plain backgrounds, so nothing in training prepared the model for cluttered frames, several leaves at once, or natural light. The vegetation guard falsely rejects 1.5% of these genuine leaf photographs.",
+  "cross_dataset_rejection_rate": 0.0147,
+  "secondary": {
+    "name": "Cross-dataset \u2014 PlantDoc field images",
+    "detail": "The PlantVillage-trained model run unchanged over 2,920 PlantDoc photographs taken in real fields, across 27 matched classes. None of it was seen in training.",
+    "metrics": {
+      "accuracy": 0.2137,
+      "top3_accuracy": 0.4301,
+      "macro_f1": 0.1473
+    }
+  }
+}

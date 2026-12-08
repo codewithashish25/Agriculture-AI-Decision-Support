@@ -1,0 +1,75 @@
+{
+  "module": "market_price",
+  "model": "XGBoost",
+  "rows": 4104351,
+  "unit": "INR per quintal",
+  "protocol": {
+    "name": "Temporal holdout",
+    "detail": "Trained on everything up to 2026-01-21, tested on the following 90 days.",
+    "why": "Prices are a time series, so the test set has to lie in the future of the training set."
+  },
+  "metrics": {
+    "r2": 0.8498,
+    "rmse": 1106.96,
+    "mae": 600.95
+  },
+  "comparison": {
+    "random_split_r2": 0.9101,
+    "note": "Same data under a random split \u2014 the protocol the first version used."
+  },
+  "features": [
+    "State_enc",
+    "District_enc",
+    "Market_enc",
+    "Commodity_enc",
+    "Year",
+    "Month",
+    "Day",
+    "DayOfYear",
+    "Commodity_level",
+    "Market_commodity_level"
+  ],
+  "feature_importance": [
+    {
+      "feature": "Market_commodity_level",
+      "importance": 0.4843
+    },
+    {
+      "feature": "Commodity_level",
+      "importance": 0.2878
+    },
+    {
+      "feature": "Year",
+      "importance": 0.0794
+    },
+    {
+      "feature": "State_enc",
+      "importance": 0.0392
+    },
+    {
+      "feature": "DayOfYear",
+      "importance": 0.038
+    },
+    {
+      "feature": "Commodity_enc",
+      "importance": 0.0321
+    },
+    {
+      "feature": "Month",
+      "importance": 0.0191
+    },
+    {
+      "feature": "District_enc",
+      "importance": 0.0102
+    },
+    {
+      "feature": "Market_enc",
+      "importance": 0.0082
+    },
+    {
+      "feature": "Day",
+      "importance": 0.0016
+    }
+  ],
+  "trained_at": "2026-09-06T07:17:05+00:00"
+}
