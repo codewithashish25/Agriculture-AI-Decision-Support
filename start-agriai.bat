@@ -4,16 +4,15 @@ title AgriAI launcher
 
 REM ============================================================
 REM  Starts the API and the web app, waits until both answer,
-REM  then opens the browser. Place this file in
-REM  F:\mini proo\agri-decision-support-ts\  (next to backend\
-REM  and frontend\) and it will find them on its own.
+REM  then opens the browser. Keep it in the project folder,
+REM  next to backend\ and frontend\, and it finds them on its own.
 REM ============================================================
 
 cd /d "%~dp0"
 
 if not exist "backend\app\main.py" (
   echo Could not find backend\app\main.py next to this file.
-  echo Move start-agriai.bat into the agri-decision-support-ts folder.
+  echo Keep start-agriai.bat in the project folder, next to backend and frontend.
   pause
   exit /b 1
 )
