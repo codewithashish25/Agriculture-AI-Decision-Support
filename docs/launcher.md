@@ -1,10 +1,11 @@
-# Desktop launcher
+# Windows launcher
 
 ## Install
 
-Put both .bat files in `F:\mini proo\agri-decision-support-ts\` — the folder
-that contains `backend\` and `frontend\`. They locate everything relative to
-themselves, so no paths need editing.
+Both `.bat` files already sit in the project folder, next to `backend\` and
+`frontend\`. They find everything relative to themselves, so no paths need
+editing. Set up the backend `.venv` and run `npm install` in `frontend\` first
+(see the main README).
 
 ## Make the desktop icon
 

@@ -13,6 +13,7 @@ import joblib
 import pandas as pd
 
 from app.config import (
+    model_file_ready,
     YIELD_MODEL_PATH,
     YIELD_STATE_ENCODER_PATH,
     YIELD_DISTRICT_ENCODER_PATH,
@@ -32,7 +33,7 @@ class UnknownValueError(ValueError):
 
 
 def is_available() -> bool:
-    return all(p.exists() for p in [
+    return all(model_file_ready(p) for p in [
         YIELD_MODEL_PATH, YIELD_STATE_ENCODER_PATH, YIELD_DISTRICT_ENCODER_PATH,
         YIELD_SEASON_ENCODER_PATH, YIELD_CROP_ENCODER_PATH, YIELD_STATE_DISTRICT_MAP_PATH,
     ])

@@ -11,7 +11,7 @@ import json
 import numpy as np
 from PIL import Image
 
-from app.config import DISEASE_MODEL_PATH, DISEASE_CLASS_NAMES_PATH
+from app.config import model_file_ready, DISEASE_MODEL_PATH, DISEASE_CLASS_NAMES_PATH
 
 IMG_SIZE = (224, 224)
 
@@ -20,7 +20,7 @@ _class_names = None
 
 
 def is_available() -> bool:
-    return DISEASE_MODEL_PATH.exists() and DISEASE_CLASS_NAMES_PATH.exists()
+    return model_file_ready(DISEASE_MODEL_PATH) and DISEASE_CLASS_NAMES_PATH.exists()
 
 
 def _load():

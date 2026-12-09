@@ -5,18 +5,30 @@ from app.services import crop_service, disease_service, metrics_service, price_s
 router = APIRouter(tags=["meta"])
 
 
+def _version(service):
+    """Model generation (v1/v2), or None if the model is missing or won't load."""
+    if not service.is_available():
+        return None
+    try:
+        return service.model_version()
+    except Exception:
+        return None
+
+
 @router.get("/status")
 def status():
-    """Which models are loaded, and which generation each one is."""
+    """Which models are loaded, and which generation each one is.
+
+    The home page calls this first, so it must never fail: a missing or
+    broken model shows up as false here instead of crashing the request.
+    """
+    versions = {"yield": _version(yield_service), "price": _version(price_service)}
     return {
         "crop": crop_service.is_available(),
         "disease": disease_service.is_available(),
-        "yield": yield_service.is_available(),
-        "price": price_service.is_available(),
-        "versions": {
-            "yield": yield_service.model_version() if yield_service.is_available() else None,
-            "price": price_service.model_version() if price_service.is_available() else None,
-        },
+        "yield": versions["yield"] is not None,
+        "price": versions["price"] is not None,
+        "versions": versions,
     }
 
 

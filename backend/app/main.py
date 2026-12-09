@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,7 +10,38 @@ from app.services import crop_service, price_service, yield_service
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("agri")
 
+
+def warm_models():
+    """Load the tabular models at startup rather than on first request.
+
+    The yield forest is large, so without this the first person to click
+    Estimate waits several seconds and assumes the app is broken. The
+    disease CNN is deliberately left cold — TensorFlow's import alone is
+    slow, and most sessions never touch that page.
+    """
+    for name, service in [
+        ("crop", crop_service),
+        ("yield", yield_service),
+        ("price", price_service),
+    ]:
+        if service.is_available():
+            try:
+                service._load()
+                log.info("%s model loaded", name)
+            except Exception as e:
+                log.warning("%s model failed to load: %s", name, e)
+        else:
+            log.warning("%s model files not found — that page will return 503", name)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    warm_models()
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Agricultural Decision Support API",
     version="2.0.0",
     description=(
@@ -34,25 +66,3 @@ app.include_router(price.router)
 app.include_router(yield_.router)
 
 
-@app.on_event("startup")
-def warm_models():
-    """Load the tabular models at startup rather than on first request.
-
-    The yield forest is large, so without this the first person to click
-    Estimate waits several seconds and assumes the app is broken. The
-    disease CNN is deliberately left cold — TensorFlow's import alone is
-    slow, and most sessions never touch that page.
-    """
-    for name, service in [
-        ("crop", crop_service),
-        ("yield", yield_service),
-        ("price", price_service),
-    ]:
-        if service.is_available():
-            try:
-                service._load()
-                log.info("%s model loaded", name)
-            except Exception as e:
-                log.warning("%s model failed to load: %s", name, e)
-        else:
-            log.warning("%s model files not found — that page will return 503", name)

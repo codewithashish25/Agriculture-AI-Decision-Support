@@ -11,14 +11,14 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from app.config import CROP_MODEL_PATH, CROP_ENCODER_PATH
+from app.config import model_file_ready, CROP_MODEL_PATH, CROP_ENCODER_PATH
 
 FEATURE_COLUMNS = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 TOP_N = 3
 
 
 def is_available() -> bool:
-    return CROP_MODEL_PATH.exists() and CROP_ENCODER_PATH.exists()
+    return model_file_ready(CROP_MODEL_PATH) and model_file_ready(CROP_ENCODER_PATH)
 
 
 @lru_cache(maxsize=1)
@@ -32,13 +32,15 @@ def predict_crop(N, P, K, temperature, humidity, ph, rainfall) -> dict:
         [[N, P, K, temperature, humidity, ph, rainfall]], columns=FEATURE_COLUMNS
     )
 
-    prediction = int(model.predict(frame)[0])
+    # The forest was fitted on a plain array, so pass values, not named columns
+    features = frame.to_numpy()
+    prediction = int(model.predict(features)[0])
     crop_name = str(encoder.inverse_transform([prediction])[0])
 
     alternatives = []
     confidence = None
     if hasattr(model, "predict_proba"):
-        proba = model.predict_proba(frame)[0]
+        proba = model.predict_proba(features)[0]
         confidence = round(float(proba[prediction]) * 100, 2)
         order = np.argsort(proba)[::-1][:TOP_N]
         alternatives = [

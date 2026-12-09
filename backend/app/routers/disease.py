@@ -11,7 +11,7 @@ ALLOWED = {"image/jpeg", "image/png", "image/webp"}
 @router.post("/disease", response_model=DiseasePredictionResponse)
 async def predict_disease(file: UploadFile = File(...), gradcam: bool = True):
     if not disease_service.is_available():
-        raise HTTPException(status_code=503, detail="Disease model not trained yet")
+        raise HTTPException(status_code=503, detail="Disease model isn't available on this server (see README: Models)")
     if file.content_type not in ALLOWED:
         raise HTTPException(status_code=415, detail="Upload a JPEG, PNG or WebP image")
     data = await file.read()
