@@ -1,6 +1,21 @@
 """Central paths so every service resolves model files the same way."""
 from pathlib import Path
 
+LFS_POINTER_PREFIX = b"version https://git-lfs"
+
+
+def model_file_ready(path: Path) -> bool:
+    """True if the file exists and is a real model, not a Git LFS pointer.
+
+    A clone made without Git LFS (or with large files skipped) contains small
+    text stubs in place of the models. They "exist", but loading one crashes,
+    so treat them the same as a missing file.
+    """
+    if not path.exists():
+        return False
+    with open(path, "rb") as f:
+        return not f.read(len(LFS_POINTER_PREFIX)).startswith(LFS_POINTER_PREFIX)
+
 APP_DIR = Path(__file__).resolve().parent
 MODELS_DIR = APP_DIR / "models"
 

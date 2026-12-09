@@ -7,12 +7,14 @@ Handles both model generations:
   v1 — the original Month/Day-only model. Still works, just less accurate.
 """
 import json
+from datetime import date
 from functools import lru_cache
 
 import joblib
 import pandas as pd
 
 from app.config import (
+    model_file_ready,
     PRICE_MODEL_PATH,
     PRICE_STATE_ENCODER_PATH,
     PRICE_DISTRICT_ENCODER_PATH,
@@ -35,7 +37,7 @@ class UnknownValueError(ValueError):
 
 
 def is_available() -> bool:
-    return all(p.exists() for p in [
+    return all(model_file_ready(p) for p in [
         PRICE_MODEL_PATH, PRICE_STATE_ENCODER_PATH, PRICE_DISTRICT_ENCODER_PATH,
         PRICE_MARKET_ENCODER_PATH, PRICE_COMMODITY_ENCODER_PATH,
     ])
@@ -115,13 +117,16 @@ def predict_price(state, district, market, commodity, month, day, year=None) -> 
         row = {**codes, "Month": month, "Day": day}
         frame = pd.DataFrame([[row[c] for c in V1_FEATURES]], columns=V1_FEATURES)
     else:
+        # v2 uses the year as a feature. Without one the model would be fed a
+        # missing value, so default to the current year.
+        year = date.today().year if year is None else year
         fallback = float(levels["global_median"])
         commodity_level = float(levels["commodity"].get(commodity, fallback))
         market_commodity_level = float(
             levels["market_commodity"].get(f"{market}||{commodity}", commodity_level)
         )
         # day-of-year from month/day, using a non-leap reference year
-        doy = (pd.Timestamp(year=2023, month=month, day=min(day, 28)).dayofyear
+        doy = (pd.Timestamp(year=2023, month=month, day=min(day, 28)).day_of_year
                + (day - min(day, 28)))
         row = {
             **codes,
