@@ -11,7 +11,7 @@ What changes from the original train.py:
    same crop in the same season year after year, so nearly every test row
    has a near-twin in training — the model can recall rather than
    generalise. Two harder questions are asked here instead:
-     (a) a future year it has never seen  (train <= 2011, test 2012-2015)
+     (a) a future year it has never seen  (train <= 2011, test 2012 onwards)
      (b) a district it has never seen     (grouped split by district)
    Both are reported. The random-split score is kept only for comparison.
 
@@ -198,7 +198,7 @@ def main():
             "unit": "tonnes per hectare",
             "protocol": {
                 "name": "Temporal holdout",
-                "detail": f"Trained on 1997-{YEAR_CUTOFF}, tested on {YEAR_CUTOFF + 1}-2015 — years the model had never seen.",
+                "detail": f"Trained on {int(df['Crop_Year'].min())}-{YEAR_CUTOFF}, tested on {YEAR_CUTOFF + 1}-{int(df['Crop_Year'].max())} — years the model had never seen.",
                 "why": "The same district grows the same crop every year, so a random split lets the model recall rather than generalise.",
             },
             "metrics": temporal_best[2],

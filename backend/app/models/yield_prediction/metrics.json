@@ -5,7 +5,7 @@
   "unit": "tonnes per hectare",
   "protocol": {
     "name": "Temporal holdout",
-    "detail": "Trained on 1997-2011, tested on 2012-2015 \u2014 years the model had never seen.",
+    "detail": "Trained on 1997-2011, tested on 2012-2020 \u2014 years the model had never seen.",
     "why": "The same district grows the same crop every year, so a random split lets the model recall rather than generalise."
   },
   "metrics": {

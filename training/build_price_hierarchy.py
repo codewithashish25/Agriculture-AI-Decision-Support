@@ -1,4 +1,4 @@
-"""
+r"""
 Builds the State -> District -> Market map the price page needs for
 cascading dropdowns.
 
