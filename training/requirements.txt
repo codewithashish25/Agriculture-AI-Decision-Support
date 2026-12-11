@@ -1,0 +1,11 @@
+# Same versions as backend/requirements.txt, so the saved models load there.
+scikit-learn==1.9.0
+xgboost==3.4.1
+joblib>=1.3
+numpy>=1.26
+pandas>=2.0
+
+# tests
+pytest>=8
+
+# The disease model trains in Colab (TensorFlow comes preinstalled there).

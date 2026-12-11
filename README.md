@@ -26,7 +26,7 @@ Every number below comes from the `metrics.json` file the training run wrote, an
 | Module | How it was tested | Result |
 |---|---|---|
 | Crop recommendation | 5-fold stratified cross-validation, 2,200 rows, 22 crops | **99.5%** accuracy (±0.3%). With 10% noise added to the inputs: 96.1% |
-| Yield prediction | **Temporal holdout:** trained on 1997–2011, tested on 2012–2015 | **R² 0.846**, MAE 1.35 t/ha (random split would give 0.955) |
+| Yield prediction | **Temporal holdout:** trained on 1997–2011, tested on 2012–2020 | **R² 0.846**, MAE 1.35 t/ha (random split would give 0.955) |
 | Yield prediction | **Unseen districts:** 20% of districts held out completely | R² 0.839 |
 | Market price | **Temporal holdout:** tested on the 90 days after the training data | **R² 0.850**, MAE ₹601/quintal (random split would give 0.910) |
 | Disease detection | **Cross-dataset:** run unchanged on 2,920 real field photos from PlantDoc | **15.8%** top-1, 36.1% top-3 |
@@ -125,6 +125,7 @@ backend/
     models/            trained models + metrics.json (Git LFS)
   plantdoc_eval.py     cross-dataset evaluation of the disease model
   tests/               API tests (pytest)
+training/              scripts that train all four models (see training/README.md)
 frontend/
   app/                 one page per module + methodology page
   components/          sidebar, form fields, notices
@@ -154,11 +155,13 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-Tests that need a model skip themselves when that model isn't downloaded. GitHub Actions runs the backend tests and builds the frontend on every push.
+Tests that need a model skip themselves when that model isn't downloaded. GitHub Actions runs the backend and training tests and builds the frontend on every push.
 
 ## Data sources
 
+Download links and retraining steps are in [training/README.md](training/README.md).
+
 - Crop recommendation: Kaggle crop recommendation dataset (2,200 rows, 22 crops)
 - Disease detection: PlantVillage (training), PlantDoc (field evaluation)
-- Yield prediction: Crop Production in India, 1997–2015
+- Yield prediction: India Agriculture Crop Production, 1997–2020
 - Market price: Agmarknet daily mandi prices, 2023–2026
